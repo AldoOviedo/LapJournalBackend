@@ -6,7 +6,10 @@ import jakarta.persistence.*;
 import lombok.Data;
 
 import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
+import java.util.Set;
 
 @Entity
 @Data
@@ -23,6 +26,7 @@ public class Session {
     private String sessionName;
 
     @Enumerated(EnumType.STRING)
+    @Column(columnDefinition = "varchar(20)")
     private SessionType type;
 
     @ManyToOne
@@ -33,11 +37,13 @@ public class Session {
     @JoinColumn(name = "track_id")
     private Track track;
 
-    @OneToMany(mappedBy = "session")
-    private List<Lap> laps;
+    @OneToMany(mappedBy = "session", cascade = CascadeType.ALL)
+    @JsonIgnoreProperties("session")
+    private Set<Lap> laps = new HashSet<>();
 
     @OneToMany(mappedBy = "session", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("session")
-    private List<SessionSectorBest> sessionSectorBests;
+    private Set<SessionSectorBest> sessionSectorBests = new HashSet<>();
+
 
 }

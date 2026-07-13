@@ -9,7 +9,7 @@ public class TrackDTO {
 
     private Long id;
 
-    private String iRacingTrackId;
+    private Integer iRacingTrackId;
 
     private String name;
 

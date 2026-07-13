@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.persistence.*;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -25,6 +26,6 @@ public class TrackSector {
 
     @OneToMany(mappedBy = "trackSector", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("trackSector")
-    private List<SessionSectorBest> sessionSectorBest;
+    private List<SessionSectorBest> sessionSectorBest = new ArrayList<>();
 
 }

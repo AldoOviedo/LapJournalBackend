@@ -21,14 +21,14 @@ public class TrackService {
     }
 
     public List<TrackDTO> getAllTracks() {
-        return trackRepository.findAll()
+        return trackRepository.findAllWithSectors()
                 .stream()
                 .map(this::mapToDTO)
                 .collect(Collectors.toList());
     }
 
     public Optional<TrackDTO> getTrackById(Long id) {
-        return trackRepository.findById(id)
+        return trackRepository.findByIdWithSectors(id)
                 .map(this::mapToDTO);
     }
 

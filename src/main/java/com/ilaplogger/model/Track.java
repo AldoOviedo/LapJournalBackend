@@ -6,6 +6,7 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -20,7 +21,7 @@ public class Track {
     private Long id;
 
 
-    private String iRacingTrackId;
+    private Integer iRacingTrackId;
 
     private String name;
 
@@ -30,9 +31,9 @@ public class Track {
 
     @OneToMany(mappedBy = "track", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("track")
-    private List<TrackSector> sectors;
+    private List<TrackSector> sectors = new ArrayList<>();
 
     @OneToMany(mappedBy = "track", cascade = CascadeType.ALL)
     @JsonIgnoreProperties("track")
-    private List<Session> sessions;
+    private List<Session> sessions = new ArrayList<>();
 }

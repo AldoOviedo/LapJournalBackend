@@ -2,6 +2,8 @@ package com.ilaplogger.model;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
+import lombok.ToString;
 
 @Entity
 @Data
@@ -21,6 +23,8 @@ public class SessionSectorBest {
 
     @ManyToOne
     @JoinColumn(name = "track_sector_id")
+    @EqualsAndHashCode.Exclude   // ← exclude the back-reference
+    @ToString.Exclude
     private TrackSector trackSector;
 
 
